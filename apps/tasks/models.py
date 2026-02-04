@@ -16,18 +16,21 @@ class Project(models.Model):
         return self.name
 
 class TaskType(models.Model):
-    name = models.CharField(max_length=100, unique=True)
+    name = models.CharField(max_length=100)
     created_by = models.ForeignKey(User, on_delete=models.CASCADE)
-    
+    class Meta:
+        unique_together = ['name', 'created_by']
+        
     def __str__(self):
         return self.name
 
 class TaskCategory(models.Model):
-    name = models.CharField(max_length=100, unique=True)
+    name = models.CharField(max_length=100)
     created_by = models.ForeignKey(User, on_delete=models.CASCADE)
     
     class Meta:
         verbose_name_plural = 'Task Categories'
+        unique_together = ['name', 'created_by']
     
     def __str__(self):
         return self.name

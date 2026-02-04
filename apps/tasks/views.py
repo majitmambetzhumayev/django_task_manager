@@ -10,7 +10,26 @@ class TaskListView(LoginRequiredMixin, ListView):
     context_object_name = 'tasks'
     
     def get_queryset(self):
-        return Task.objects.filter(created_by=self.request.user)
+        qs = Task.objects.filter(created_by=self.request.user)
+        
+        #Filters
+        status = self.request.GET.get('status')
+        priority = self.request.GET.get('priority')
+        project = self.request.GET.get('project')
+        
+        if status:
+            qs = qs.filter(status=status)
+        if priority:
+            qs = qs.filter(priority=priority)
+        if project:
+            qs = qs.filter(project_id=project)
+        
+        return qs
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['projects'] = Project.objects.filter(created_by=self.request.user)
+        return context
 
 class TaskCreateView(LoginRequiredMixin, CreateView):
     model = Task

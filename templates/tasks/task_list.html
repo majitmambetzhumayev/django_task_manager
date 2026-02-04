@@ -5,6 +5,34 @@
     <h1 class="text-3xl font-bold text-gray-900">My Tasks</h1>
 </div>
 
+<div class="bg-white border border-gray-200 rounded-lg p-4 mb-6">
+    <form method="get" class="flex gap-4">
+        <select name="status" class="px-3 py-2 border border-gray-300 rounded-lg">
+            <option value="">All Status</option>
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+        </select>
+        
+        <select name="priority" class="px-3 py-2 border border-gray-300 rounded-lg">
+            <option value="">All Priorities</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+        
+        <select name="project" class="px-3 py-2 border border-gray-300 rounded-lg">
+            <option value="">All Projects</option>
+            {% for project in projects %}
+            <option value="{{ project.id }}">{{ project.name }}</option>
+            {% endfor %}
+        </select>
+        
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Filter</button>
+        <a href="{% url 'task-list' %}" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Clear</a>
+    </form>
+</div>
+
 <div class="space-y-4">
     {% for task in tasks %}
     <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
