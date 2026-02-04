@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px;">
+    <h1>Task Manager</h1>
+    
+    {% if user.is_authenticated %}
+        <p>Welcome back, {{ user.username }}!</p>
+        <a href="{% url 'task-list' %}" class="btn">Go to My Tasks</a>
+    {% else %}
+        <p>Manage your tasks efficiently</p>
+        <a href="{% url 'login' %}" class="btn">Login</a>
+    {% endif %}
+</div>
+{% endblock %}
