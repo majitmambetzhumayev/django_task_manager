@@ -70,6 +70,23 @@ taskmanager/
 └── build.sh          # Render deployment script
 ```
 
+## Testing
+
+Run test suite:
+```bash
+# Local
+pytest --cov
+
+# Docker
+docker-compose exec web pytest --cov
+```
+
+**Coverage:** 85%+ across models, views, and forms
+
+Test structure:
+- `apps/tasks/tests/` - Task management tests
+- `apps/users/tests/` - Authentication tests
+
 ## Features
 
 - User registration & authentication
